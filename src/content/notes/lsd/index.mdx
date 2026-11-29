@@ -1,0 +1,126 @@
+---
+title: "Giving LSD to Language Models"
+dek: "What if a language model always picked the least likely word?"
+date: 2026-11-29
+tags: [language, llm]
+draft: false
+picture: ./img/blotter.jpg
+pictureAlt: "A sheet of blotter paper printed with rows of small cartoon elephants, perforated into little squares."
+---
+
+import Aside from '../../../components/notes/Aside.astro';
+import Figure from '../../../components/notes/Figure.astro';
+import Ref from '../../../components/notes/Ref.astro';
+import Scrolly from '../../../components/notes/Scrolly.astro';
+import Step from '../../../components/notes/Step.astro';
+import ScrambleText from '../../../components/notes/ScrambleText.astro';
+import Subscribe from '../../../components/Subscribe.astro';
+import banjo from './data/banjo.json';
+import phd from './data/phd_advice.json';
+import { Image } from 'astro:assets';
+import dndGarden from './img/dnd-garden.jpg';
+import dndAbove from './img/dnd-above.jpg';
+import dndHall from './img/dnd-hall.jpg';
+
+<style>{`.dnd-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; } .dnd-row img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 4px; } @media (max-width: 760px) { .dnd-row { grid-template-columns: 1fr 1fr; } .dnd-row img:first-child { grid-column: 1 / -1; } }`}</style>
+
+<Aside n={1}>If you ever need a tutorial not just on how to use Git, but want an understanding of what it actually does, I would highly recommend it! It helped me overcome my imposter syndrome when it comes to version control!</Aside>
+
+While at work this week, I had a conversation with a colleague about creative coding. There are multiple interpretations of what creative coding precisely is, but my main point of reference is Daniel Shiffman's videos on *The Coding Train*. Specifically his generation of the [Mandelbrot set](https://www.youtube.com/watch?v=6z7GQewK-Ks), [fractal trees](https://www.youtube.com/watch?v=0jjeOYMjmDU), and of course [Git for Poets](https://www.youtube.com/watch?v=BCQHnlnPusY).<Ref n={1} /> During my studies I had to create fractals and the Mandelbrot set as well, and I always found it fascinating how these simple algorithms can produce what I think is a form of natural art.
+
+<Aside n={2}>Don't think I will ever voluntarily touch Java or learn JavaScript ever again.</Aside>
+
+However, that's kind of where my 'creative coding' career ended (if it ever really began). I've had *Nature of Code* and *Generative Art* on my wishlist for years, but never really had the urge to work with any of their frameworks.<Ref n={2} /> If anything, I would love to understand and use [Strudel](https://strudel.cc), but this too is too much of a time investment at the moment. Luckily, my domain of choice can be used for creative coding as well, as you can in theory generate stories, poems and entire books with LLMs (whether they are any good, and whether we even want this, is of course another question).
+
+Anyway, you're probably wondering what I am on about, and why I want to give LSD to these models. As I explained in [last week's note](https://daanvdweijden.com/notes/garden-paths/), an LLM generates text by predicting the most likely next word (or part of a word) over and over again. Now if it would always pick the most likely word, it could repeat itself, fall into loops and in general be overly predictable. If you asked it to "Write a story", it would always produce the same story, and it would probably be a shitty one at that.
+
+<Aside n={3}>There are of course many sampling strategies (nucleus, beam search etc.).</Aside>
+
+To combat this, these models don't just pick the most likely word, but rather use other picking strategies over the range of probabilities for the next word. These often come with a knob (you might have heard of changing the *temperature* of a model) that you can turn to increase or decrease the randomness of the generation.<Ref n={3} /> While this is not great if you want a deterministic output, it is very useful, especially in creative writing, as it makes your story less predictable.
+
+While looking at the garden path sentences, I saw that the chance of the word *accumulates* being generated after *fat people eat* was 1 in 16 million. Now here was my, most likely incredibly stupid, idea. What if instead of always picking the most likely next word, you always pick the least likely one? That might have created this very strange but technically grammatical sentence. I call this decoding strategy *Least-likely Sampling Decoding*, or **LSD** for short.
+
+I'm not trying to sound like a broken record, but of course I found out this has been tried before. This time though, it is not just the idea that was tried (although in a different way than I imagined), they even used the same idea for the name. Their [XTC (Exclude Top Choices)](https://arxiv.org/abs/2608.22758) every so often removes all the most likely words except the least likely of them, which is probably the better idea, as it makes sure your sentences are still comprehensible. However, them forcing the X in the acronym gives them minus points, so I think we're tied again.
+
+## What's the idea
+
+The method is simple. We give a model the beginning of a text and let it complete the rest. Now, to stick with creative writing (and because I miss playing it), I forced the model to complete my favourite D&D moment from my old campaign, in which I (Ghurkem, a self-absorbed orc) destroyed the most beloved item of Leto (an even more self-absorbed elf). I also thought of asking for some final PhD advice, as I am in my final year right now and could use every piece of help I can get.
+
+<Figure width="wide" caption="Our D&D group, our final session in Museum van Loon." source="Own photos">
+  <div class="dnd-row">
+    <Image src={dndGarden} alt="Seven people in black T-shirts posing on the steps of a brick canal house, behind a garden of white roses." />
+    <Image src={dndAbove} alt="Seen from the stairwell above: people around a green table, one of them drawing a map on squared paper, next to a round blue table with dice and papers." />
+    <Image src={dndHall} alt="Four people leaning over the green table in a marble hall full of old portraits while one of them draws in a book." />
+  </div>
+</Figure>
+
+The model then takes these texts and generates its completion word for word. We can compare the normal way of generating to its LSD counterpart to see what effect it has on the model. I honestly have no idea if it will work, but that's what these notes are all about in the end.
+
+## Where did the banjo go?
+
+Let's start with poor Leto, and his rebuttal to my actions.
+
+<Scrolly>
+  <ScrambleText slot="graphic" data={banjo} alt="Seven completions of the same story opening, one per step, from always picking the most likely word to LSD and XTC." />
+  <Step>First the original model, just generating the most likely next word. It starts off correct (although not really interesting, bad roleplaying IMO), but then gets stuck in a loop. This is precisely why this sampling strategy never really gets used, and you always add some chance over the distribution of the predictions.</Step>
+  <Step>Increasing the 'temperature' (the usual creativity boost), we already get something much more interesting. But after turning Ghurkem into a *male lion* for no apparent reason, it goes completely off the rails.</Step>
+  <Step>The moment of truth. Will LSD do something interesting? Hmm. Interesting it is, but also completely nonsensical, as I feared. However, this is if it always picks the 1000th most likely word, which is probably a bit too strict to begin with.</Step>
+  <Step>If we turn it all the way down to the 5th most likely word, we get back something sort of coherent and arguably very creative too. The Chinese start put into Google Translate becomes: *"What does this mean? Let's say he wakes up, discovers his guitar is gone, and bursts into tears."* So it got some of the semantics right, but just starts rambling in Chinese?</Step>
+  <Step>Maybe I'm being too optimistic, and this just sucks. But the other plan was to only introduce it every so often, so the model can recover afterwards (hopefully). Now I'm not saying this is great by any means, but it is coherent and at least all in the same language (celebrating the little victories). And even better, this is actually something Ghurkem could've said in his constant drunken state, so I'm taking this as a victory.</Step>
+  <Step>Finally, introducing it with a 5% chance seems to somehow work the best. I'm glad Leto clarified he knows adjectives and Kyrgyzstan, great work Leto!</Step>
+  <Step>I was shocked to see the effect of XTC (the other sampling method), as I absolutely love the *ZAAAAAAHTT*, as if Leto was some sort of Count Dracula. To my relief though, it isn't even introduced by their special sampling, but is just the model's normal generation. Lucky me.</Step>
+</Scrolly>
+
+<Figure
+  title="Every ZAAAHT comes from the same roll of the dice"
+  caption="Each run gets a seed: the list of random numbers the sampler draws from. On seed 0 the very first draw lands far down the list of possible words, so ' Z' (about the 640th most likely first word, a 1 in 11,000 chance) comes out whatever the sampler. The normal sampling in the scrolly above uses another seed. Even a third prompt I tried opens with 'Zahn' on this seed."
+  source="Own analysis, Qwen3 1.7B"
+>
+
+<div class="table-scroll" style={{ padding: '1.25rem 0', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
+<table style={{ width: '100%' }}>
+  <thead>
+    <tr><th style={{ textAlign: 'left' }}>Text</th><th style={{ textAlign: 'left' }}>Sampling</th><th style={{ textAlign: 'left' }}>Opening</th><th style={{ textAlign: 'right' }}>Rank of 'Z'</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Banjo</td><td>Temperature 1</td><td><em>ZAAAHTTTTTTTT!!!!</em></td><td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>643</td></tr>
+    <tr><td>Banjo</td><td>Temperature 1.5</td><td><em>ZAAAHT why did they deform ships</em></td><td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>643</td></tr>
+    <tr><td>Banjo</td><td>XTC</td><td><em>ZAAAHTTTT! Throwing</em></td><td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>646</td></tr>
+    <tr><td>PhD advice</td><td>Temperature 1.5</td><td><em>ZAAAHT why dopamine consumption deform ships</em></td><td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>1,397</td></tr>
+  </tbody>
+</table>
+</div>
+
+</Figure>
+
+## Can it save my PhD?
+
+I'm feeling very confident in its capabilities, so it must therefore be a great advisor, and provide me with the much-needed help for my PhD.
+
+<Scrolly>
+  <ScrambleText slot="graphic" data={phd} alt="Five completions of the same request for PhD advice, one per step, from always picking the most likely word to LSD every 10th word." />
+  <Step>Again, super bland, although not terrible advice I guess? You just have to ask for help apparently, which is what I just asked this model for. I should be good.</Step>
+  <Step>Putting the temperature all the way up surely boils the model's brain, and somehow always turns it to just say *ZAAAAAHT*, which might just be its new catchphrase?</Step>
+  <Step>Another seed provided some more solid advice, luckily.</Step>
+  <Step>Now we don't have to try the least likely word anymore, as it will produce just garbage…</Step>
+  <Step>…but using it every 10th word seemed to work okay-ish. Now this is more what I'm asking for: going straight for the stone-cold cash seems like perfect advice for a PhD.</Step>
+</Scrolly>
+
+## Don't do drugs kids
+
+While it was interesting to dive a bit into tokenisation, a step whose importance I think is often underrated, it turned out LSD ain't good for a model this size. At least not for practical use cases, although I could've probably guessed that doing the opposite of what makes these models so good would make them this bad.
+
+Still, I think it would probably work a lot better if tested on larger models, but I don't think it's worth the time and effort (or energy consumption) to test it out. I'll leave this to the next person to come up with the same idea, which most likely will never happen.
+
+For now it's mostly a reminder that most good things have already been done, and that I love reminiscing about my old campaign. Don't do LSD, play D&D.
+
+<Subscribe />
+
+## Technical report
+
+- **Data**: two openings of my own (the banjo story and the PhD advice), each completed for 150 tokens with three seeds per sampling strategy
+- **Model**: [Qwen3 1.7B](https://huggingface.co/Qwen/Qwen3-1.7B-Base), base version, run locally
+- **Sampling**: normal sampling is temperature 1 with top-p 0.95; LSD picks the 1000th (or 5th) most likely token, at every token, at every 10th token, or with a 5% chance at each token; XTC with threshold 0.1 and probability 0.5. Highlighted words in the scrollies were picked by LSD or XTC
+- **References**: [Weidmann et al. (2026)](https://arxiv.org/abs/2608.22758) for XTC
+- **Code**: Python (`transformers`), [Astro](https://astro.build) and [GSAP](https://gsap.com) (the scrambling text)
+- **Coding agent**: Claude Opus 5.5 (in Claude Code), which also wrote this technical report

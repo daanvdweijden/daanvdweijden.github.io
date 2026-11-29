@@ -1,0 +1,140 @@
+---
+// A text card for a <Scrolly>: one prompt, and per step another completion of
+// it. Between steps the words that changed scramble into the new ones with
+// GSAP's ScrambleTextPlugin, like the line under the name in the header.
+//
+// <Scrolly>
+//   <ScrambleText slot="graphic" data={runs} />
+//   <Step>First the normal model…</Step>
+// </Scrolly>
+//
+// data = { prompt, steps: [{ label, chars, words: [{ t, s }] }] }, one step per
+// <Step>. A word's `t` keeps its leading space or newline; `s` = picked by the
+// sampler (shown in the main colour). `chars` = the scramble alphabet for that
+// step (the words the model passed over). Only the words after the opening the
+// two texts share scramble; the shared opening stays still. The card is as
+// tall as the longest text, so it never jumps. Made by the workshop script
+// (blog/least_likely_sampling/make_note_data.py).
+interface Word { t: string; s?: boolean }
+interface Props {
+  data: { prompt: string; steps: { label: string; chars?: string; words: Word[] }[] };
+  /** Text alternative: what the card shows, in one sentence. */
+  alt?: string;
+}
+const { data, alt } = Astro.props;
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+const first = data.steps[0];
+---
+
+<figure class="scramble" aria-label={alt}>
+  <script type="application/json" set:html={json} />
+  <figcaption class="scr-label" aria-live="polite">{first.label}</figcaption>
+  <p class="scr-prompt">{data.prompt}</p>
+  <div class="scr-stack">
+    {/* Invisible copies of every text in the same grid cell give the card its height. */}
+    {data.steps.map((s) => (
+      <p class="scr-body scr-sizer" aria-hidden="true">{s.words.map((w) => (w.s ? <span class="swap">{w.t}</span> : w.t))}</p>
+    ))}
+    <p class="scr-body scr-live">{first.words.map((w) => {
+      const [, ws, core] = w.t.match(/^(\s*)([\s\S]*)$/)!;
+      return <span class={w.s ? 'w swap' : 'w'}><span class="ws">{ws}</span><span class="core">{core}</span></span>;
+    })}</p>
+  </div>
+</figure>
+
+<script>
+  import { gsap, reduceMotion } from '../../lib/motion';
+  import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
+  gsap.registerPlugin(ScrambleTextPlugin);
+
+  type Word = { t: string; s?: boolean };
+  type Data = { prompt: string; steps: { label: string; chars?: string; words: Word[] }[] };
+  const split = (t: string) => t.match(/^(\s*)([\s\S]*)$/)!.slice(1) as [string, string];
+
+  for (const fig of document.querySelectorAll<HTMLElement>('figure.scramble')) {
+    const data: Data = JSON.parse(fig.querySelector('script[type="application/json"]')!.textContent!);
+    const label = fig.querySelector<HTMLElement>('.scr-label')!;
+    const body = fig.querySelector<HTMLElement>('.scr-live')!;
+    const scrolly = fig.closest<HTMLElement>('.scrolly');
+    const spans = [...body.querySelectorAll<HTMLElement>('.w')];
+    let shown = 0;
+
+    const span = (i: number) => {
+      while (spans.length <= i) {
+        const w = document.createElement('span');
+        w.className = 'w';
+        w.innerHTML = '<span class="ws"></span><span class="core"></span>';
+        body.append(w);
+        spans.push(w);
+      }
+      return spans[i];
+    };
+
+    const go = (to: number) => {
+      if (to === shown || !data.steps[to]) return;
+      const a = data.steps[shown].words, b = data.steps[to].words;
+      const chars = data.steps[to].chars || 'lowerCase';
+      shown = to;
+      let same = 0;
+      while (same < a.length && same < b.length && a[same].t === b[same].t && !!a[same].s === !!b[same].s) same++;
+      const calm = reduceMotion();
+      const n = Math.max(spans.length, b.length);
+      for (let i = 0; i < n; i++) {
+        const w = span(i);
+        const core = w.lastElementChild as HTMLElement;
+        gsap.killTweensOf(core);
+        const [ws, text] = split(b[i]?.t ?? '');
+        (w.firstElementChild as HTMLElement).textContent = ws;
+        w.classList.toggle('swap', !!b[i]?.s);
+        if (i < same || calm) { core.textContent = text; continue; }
+        // Later words start a little later: the change runs down the text.
+        // ScrambleText turns line breaks into spaces, so set the exact text
+        // once it's done.
+        gsap.to(core, {
+          duration: 0.6, delay: Math.min(0.6, (i - same) * 0.01), ease: 'none',
+          scrambleText: { text, chars, speed: 0.6, revealDelay: 0.15 },
+          onComplete: () => { core.textContent = text; },
+        });
+      }
+      gsap.killTweensOf(label);
+      if (calm) label.textContent = data.steps[to].label;
+      else gsap.to(label, { duration: 0.6, scrambleText: { text: data.steps[to].label, chars: 'lowerCase', speed: 0.5 } });
+    };
+
+    if (!scrolly) continue;
+    go(Number(scrolly.dataset.step ?? 0));
+    scrolly.addEventListener('scrollprogress', (e) => go(Math.round((e as CustomEvent<number>).detail)));
+  }
+</script>
+
+<style>
+  .scramble {
+    margin: 0; padding: 1.25rem 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .scr-label {
+    font-size: .78rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 .9rem; min-height: 1.2em;
+  }
+  .scr-prompt { font-style: italic; color: var(--muted); margin: 0 0 .75rem; line-height: 1.5; }
+  .scr-stack { display: grid; }
+  .scr-body {
+    grid-area: 1 / 1; margin: 0; line-height: 1.55;
+    white-space: pre-line; overflow-wrap: anywhere;
+  }
+  .scr-sizer { visibility: hidden; }
+  /* Bold and tinted: the main colour is also the text colour, so colour
+     alone doesn't show. */
+  .scr-body :global(.swap) { color: var(--accent); font-weight: var(--w-strong); }
+  /* A soft tint of the main colour behind the word (not its leading space). */
+  .scr-live :global(.swap .core) {
+    background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+    border-radius: 2px; padding: .05em 0;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  @media (max-width: 760px) {
+    .scramble { padding: .75rem 0; font-size: .82rem; }
+    .scr-label { margin-bottom: .5rem; font-size: .7rem; }
+    .scr-prompt { margin-bottom: .5rem; }
+  }
+</style>
