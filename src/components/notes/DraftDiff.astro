@@ -10,8 +10,9 @@
 //   terracotta line = added, not in the draft
 //   small caret     = cut from the draft
 //   second-colour tint = my own later edits (<Own>), counted apart from the AI's
-// Only prose is compared (paragraphs, headings, lists), not scrolly steps, figures, asides or
-// the technical report.
+// Only prose is compared (paragraphs, headings, lists, scrolly steps), not figures, asides or
+// the technical report. Draft quotes and italic lines that moved into a
+// figure (model output, a prompt on a scrolly card) are left out too.
 interface Props {
   draft: string;
 }
@@ -87,12 +88,27 @@ const draft = Astro.props.draft.replace(/%%[\s\S]*?%%/g, ' ');
     return out;
   }
 
-  function draftTokens(md: string): Tok[] {
+  function draftTokens(md: string, final: FTok[]): Tok[] {
+    // A > quote or a line in italics whose word pairs are mostly not in the
+    // published prose moved into a figure (quoted model output, the prompt on
+    // a scrolly card): it isn't text to compare, so it doesn't count.
+    const pairs = new Set<string>();
+    const fk = final.flatMap((t) => t.raw.split(/\s+/)).map(key).filter(Boolean);
+    for (let i = 0; i + 1 < fk.length; i++) pairs.add(`${fk[i]} ${fk[i + 1]}`);
+    const moved = (block: string) => {
+      const ks = (block.match(/\S+/g) ?? []).map(key).filter(Boolean);
+      if (ks.length < 4) return false;
+      let hit = 0;
+      for (let i = 0; i + 1 < ks.length; i++) if (pairs.has(`${ks[i]} ${ks[i + 1]}`)) hit++;
+      return hit / (ks.length - 1) < 0.3;
+    };
     // Only the body text, like the final side: no technical report, code
     // blocks (scrolly specs), image captions, tables, footnote texts (they
     // become asides) or placeholder headings (#### or ALL CAPS).
     const text = md
       .replace(/%%[\s\S]*?%%/g, ' ')
+      .replace(/(?:^[ \t]*>.*(?:\n|$))+/gm, (b) => (moved(b) ? '\n' : b))
+      .replace(/^[ \t]*\*[^*\n]+\*[ \t]*$/gm, (l) => (moved(l) ? ' ' : l))
       .replace(/^#{1,6}\s*technical report\b[\s\S]*/im, ' ')
       .replace(/```[\s\S]*?```/g, ' ')
       .replace(/^\[\^[^\]]+\]:.*$/gm, ' ')
@@ -116,7 +132,7 @@ const draft = Astro.props.draft.replace(/%%[\s\S]*?%%/g, ' ');
   // The published prose as words, each remembering its text node and offset.
   function finalTokens(root: HTMLElement): FTok[] {
     const out: FTok[] = [];
-    const blocks = [...root.querySelectorAll<HTMLElement>(':scope > :is(p, h2, h3, ul, ol, blockquote)')];
+    const blocks = [...root.querySelectorAll<HTMLElement>(':scope > :is(p, h2, h3, ul, ol, blockquote), :scope > .scrolly .scrolly-step')];
     const report = blocks.findIndex((b) => /^technical report/i.test(b.textContent?.trim() ?? ''));
     for (const block of report >= 0 ? blocks.slice(0, report) : blocks) {
       const walk = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, {
@@ -166,8 +182,8 @@ const draft = Astro.props.draft.replace(/%%[\s\S]*?%%/g, ' ');
   }
 
   function build(root: HTMLElement, md: string) {
-    const D = draftTokens(md);
     const F = finalTokens(root);
+    const D = draftTokens(md, F);
     let ops = diff(D, F);
 
     // Heuristic clean-up: a lone matching word ("the", "and") between two
