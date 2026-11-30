@@ -31,6 +31,9 @@ While at work this week, I had a conversation with a colleague about creative co
 
 However, that's kind of where my 'creative coding' career ended (if it ever really began). I've had *Nature of Code* and *Generative Art* on my wishlist for years, but never really had the urge to work with any of their frameworks.<Ref n={2} /> If anything, I would love to understand and use [Strudel](https://strudel.cc), but this too is too much of a time investment at the moment. Luckily, my domain of choice can be used for creative coding as well, as you can in theory generate stories, poems and entire books with LLMs (whether they are any good, and whether we even want this, is of course another question).
 
+## Creative Models
+
+
 Anyway, you're probably wondering what I am on about, and why I want to give LSD to these models. As I explained in [last week's note](https://daanvdweijden.com/notes/garden-paths/), an LLM generates text by predicting the most likely next word (or part of a word) over and over again. Now if it would always pick the most likely word, it could repeat itself, fall into loops and in general be overly predictable. If you asked it to "Write a story", it would always produce the same story, and it would probably be a shitty one at that.
 
 <Aside n={3}>There are of course many sampling strategies (nucleus, beam search etc.).</Aside>
@@ -68,7 +71,7 @@ Let's start with poor Leto, and his rebuttal to my actions.
   <Step>Increasing the 'temperature' (the usual creativity boost), we already get something much more interesting. But after turning Ghurkem into a *male lion* for no apparent reason, it goes completely off the rails.</Step>
   <Step>The moment of truth. Will LSD do something interesting? Hmm. Interesting it is, but also completely nonsensical, as I feared. However, this is if it always picks the 1000th most likely word, which is probably a bit too strict to begin with.</Step>
   <Step>If we turn it all the way down to the 5th most likely word, we get back something sort of coherent and arguably very creative too. The Chinese start put into Google Translate becomes: *"What does this mean? Let's say he wakes up, discovers his guitar is gone, and bursts into tears."* So it got some of the semantics right, but just starts rambling in Chinese?</Step>
-  <Step>Maybe I'm being too optimistic, and this just sucks. But the other plan was to only introduce it every so often, so the model can recover afterwards (hopefully). Now I'm not saying this is great by any means, but it is coherent and at least all in the same language (celebrating the little victories). And even better, this is actually something Ghurkem could've said in his constant drunken state, so I'm taking this as a victory.</Step>
+  <Step> The other plan was to only introduce it every so often (microdosing?), so the model can recover afterwards (hopefully). Now I'm not saying this is great by any means, but it is coherent and at least all in the same language (celebrating the little victories). And even better, this is actually something Ghurkem could've said in his constant drunken state, so I'm taking this as a victory.</Step>
   <Step>Finally, introducing it with a 5% chance seems to somehow work the best. I'm glad Leto clarified he knows adjectives and Kyrgyzstan, great work Leto!</Step>
   <Step>I was shocked to see the effect of XTC (the other sampling method), as I absolutely love the *ZAAAAAAHTT*, as if Leto was some sort of Count Dracula. To my relief though, it isn't even introduced by their special sampling, but is just the model's normal generation. Lucky me.</Step>
 </Scrolly>
