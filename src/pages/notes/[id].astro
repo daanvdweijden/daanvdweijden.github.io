@@ -9,6 +9,7 @@ import Layout from '../../layouts/Layout.astro';
 import { getNotes, type Note } from '../../lib/notes';
 import { plainText, clip, readMinutes } from '../../lib/text';
 import DraftDiff from '../../components/notes/DraftDiff.astro';
+import NoteEnd from '../../components/notes/NoteEnd.astro';
 
 // A note folder with a draft.md (the original from the blog workshop) gets the
 // "Show AI edits" toggle.
@@ -26,6 +27,9 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 const loadDraft = drafts[`../../content/notes/${note.id}/draft.md`];
 const draft = loadDraft ? await loadDraft() : null;
+// Line + email sign-up at the end, unless the note places <NoteEnd /> itself
+// (before its technical report).
+const placesEnd = (note.body ?? '').includes('<NoteEnd');
 
 const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -57,7 +61,7 @@ const hasCard = existsSync(join(process.cwd(), 'public', card));
         <h1 class="page-title">{note.data.title}</h1>
         {note.data.dek && <p class="dek">{note.data.dek}</p>}
       </header>
-      <div class="prose prose-reveal"><Content /></div>
+      <div class="prose prose-reveal"><Content />{!placesEnd && <NoteEnd />}</div>
     </article>
   </main>
 </Layout>

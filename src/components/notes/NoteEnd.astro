@@ -1,0 +1,16 @@
+---
+// End of a note: a line, then the email sign-up. Goes after the last
+// paragraph and before the technical report (or picture credits). A note
+// without <NoteEnd /> gets it at the very end, from src/pages/notes/[id].astro.
+import Subscribe from '../Subscribe.astro';
+---
+
+<div class="note-end">
+  <hr />
+  <Subscribe />
+</div>
+
+<style>
+  .note-end { margin: 3rem 0 1rem; }
+  .note-end hr { border: 0; border-top: 1px solid var(--line); margin: 0 0 2rem; }
+</style>
