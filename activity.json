@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-30",
-  "mini_streak": 415,
+  "mini_streak": 416,
   "game_meta": {
     "crux": {
       "label": "Crux",
@@ -60,6 +60,17 @@
     }
   },
   "days": [
+    {
+      "date": "2026-11-30",
+      "played": [
+        "mini",
+        "wordle",
+        "connections",
+        "minutecryptic",
+        "briljant",
+        "io"
+      ]
+    },
     {
       "date": "2026-11-29",
       "played": [
