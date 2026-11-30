@@ -1,6 +1,6 @@
 ---
-title: "Giving LSD to Language Models"
-dek: "What if a language model always picked the least likely word?"
+title: "Giving Language Models LSD"
+dek: "How to make your model more creative"
 date: 2026-11-29
 tags: [language, llm]
 draft: false
@@ -22,7 +22,6 @@ import dndGarden from './img/dnd-garden.jpg';
 import dndAbove from './img/dnd-above.jpg';
 import dndHall from './img/dnd-hall.jpg';
 
-<style>{`.dnd-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; } .dnd-row img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 4px; } @media (max-width: 760px) { .dnd-row { grid-template-columns: 1fr 1fr; } .dnd-row img:first-child { grid-column: 1 / -1; } }`}</style>
 
 <Aside n={1}>If you ever need a tutorial not just on how to use Git, but want an understanding of what it actually does, I would highly recommend it! It helped me overcome my imposter syndrome when it comes to version control!</Aside>
 
@@ -59,6 +58,9 @@ The model then takes these texts and generates its completion word for word. We 
 ## Where did the banjo go?
 
 Let's start with poor Leto, and his rebuttal to my actions.
+
+<style>{`.dnd-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; } .dnd-row img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 4px; } @media (max-width: 760px) { .dnd-row { grid-template-columns: 1fr 1fr; } .dnd-row img:first-child { grid-column: 1 / -1; } }`}</style>
+
 
 <Scrolly>
   <ScrambleText slot="graphic" data={banjo} alt="Seven completions of the same story opening, one per step, from always picking the most likely word to LSD and XTC." />
