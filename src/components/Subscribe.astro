@@ -8,6 +8,8 @@ interface Props {
   label?: string;
 }
 const { label = 'Get new notes by email' } = Astro.props;
+// Unique per form: a note can have a mid-note sign-up and one at the end.
+const id = `sub-email-${Math.random().toString(36).slice(2, 8)}`;
 const live = BUTTONDOWN !== '';
 ---
 
@@ -18,9 +20,9 @@ const live = BUTTONDOWN !== '';
     method="post"
     target="_blank"
   >
-    <label for="sub-email">{label}</label>
+    <label for={id}>{label}</label>
     <div class="sub-row">
-      <input id="sub-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+      <input id={id} type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
       <input type="hidden" name="embed" value="1" />
       <button type="submit" disabled={!live}>Subscribe</button>
     </div>

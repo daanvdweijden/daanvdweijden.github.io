@@ -1,0 +1,22 @@
+---
+// Mid-note email sign-up: one line + form, after the first chart or figure
+// that makes people want more. Once per note; the end sign-up (NoteEnd)
+// stays as it is.
+import Subscribe from '../Subscribe.astro';
+
+interface Props {
+  label?: string;
+}
+const { label = 'Enjoying this? Get the next note by email.' } = Astro.props;
+---
+
+<div class="sub-line"><Subscribe label={label} /></div>
+
+<style>
+  .sub-line {
+    margin: 2.5rem 0;
+    padding: .9rem 0 1rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+</style>

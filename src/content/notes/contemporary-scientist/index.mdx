@@ -17,6 +17,7 @@ import { Image } from 'astro:assets';
 import artOrKitsch from './img/art-or-kitsch.gif';
 import shirt from './img/shirt.jpg';
 import NoteEnd from '../../../components/notes/NoteEnd.astro';
+import SubscribeLine from '../../../components/notes/SubscribeLine.astro';
 
 {/* Every img/ai-*.jpg shows up in the Ai Weiwei figure, in file-name order. */}
 export const aiPhotos = Object.entries(import.meta.glob('./img/ai-*.jpg', { eager: true, import: 'default' })).sort(([a], [b]) => a.localeCompare(b)).map(([, img]) => img);
@@ -70,6 +71,8 @@ How are scientists and artists similar? I would argue that both are at their cor
 <Figure width="text" caption="Art or kitsch?" source="Wikimedia Commons, public domain (Vermeer: National Gallery of Art, CC0; AI images: GPT Image and DALL-E)">
   <img src={artOrKitsch.src} width="480" height="480" alt="A looping image that flips between three real paintings and AI imitations of them: a Rembrandt self-portrait and an AI Oktoberfest in his style, a Vermeer and AI birdwatchers at computers in his style, a Van Gogh self-portrait and an AI rhino in a business suit screaming in his style." style="width: 100%; height: auto; display: block;" />
 </Figure>
+
+<SubscribeLine />
 
 <Aside n={4}>
 As I've learned in research: no idea is unique!
