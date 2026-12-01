@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "mini_streak": 416,
   "game_meta": {
     "crux": {
@@ -68,7 +68,8 @@
         "connections",
         "minutecryptic",
         "briljant",
-        "io"
+        "io",
+        "vorto"
       ]
     },
     {
@@ -89,7 +90,8 @@
         "minutecryptic",
         "briljant",
         "crux",
-        "io"
+        "io",
+        "vorto"
       ]
     },
     {
@@ -599,7 +601,6 @@
         "connections",
         "minutecryptic",
         "cijferblok",
-        "crux",
         "vorto"
       ]
     },
