@@ -231,3 +231,5 @@ date,puzzle_id,puzzle_type,constructor,title,seconds,time,percent_filled,solved,
 2026-11-24,24054,midi,Rena Cohen,Gateway to the West,1,0:01,0,False,,,,False,False,0,0,0,clean
 2026-11-25,24414,midi,Aidan Deshong,Short-Term Growth,256,4:16,100,True,1795612177,,,True,True,0,7,0,checked
 2026-11-26,24562,midi,Ian Livengood,Talkin' Turkey,11,0:11,0,False,,,,False,False,0,0,0,clean
+2026-11-30,24316,midi,Kareem Ayas,Up the Ladder,464,7:44,100,True,1796154925,,,True,True,2,0,0,revealed
+2026-12-01,24612,midi,Ian Livengood,Visual Effects,276,4:36,100,True,1796154273,,,False,False,0,0,0,clean
