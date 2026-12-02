@@ -255,4 +255,4 @@ date,puzzle_id,puzzle_type,constructor,width,height,solved,seconds,time,global_a
 2026-11-29,nrc-gsEQF7O4H4nwP7QYHR2j-515adb0696aa-20261129,crux,steenhuis,7,7,True,,,,
 2026-11-30,nrc-gsEQF7O4H4nwP7QYHR2j-6fad795577c2-20261130,crux,steenhuis,5,5,False,,,,
 2026-12-01,nrc-gsEQF7O4H4nwP7QYHR2j-ea7c8bb0fec4-20261201,crux,steenhuis,6,4,True,,,,
-2026-12-02,nrc-gsEQF7O4H4nwP7QYHR2j-6c1c9237a0e5-20261202,crux,steenhuis,5,5,False,,,,
+2026-12-02,nrc-gsEQF7O4H4nwP7QYHR2j-6c1c9237a0e5-20261202,crux,steenhuis,5,5,True,,,,
