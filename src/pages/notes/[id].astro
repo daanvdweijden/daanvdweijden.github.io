@@ -61,7 +61,7 @@ const hasCard = existsSync(join(process.cwd(), 'public', card));
         <h1 class="page-title">{note.data.title}</h1>
         {note.data.dek && <p class="dek">{note.data.dek}</p>}
       </header>
-      <div class="prose prose-reveal"><Content />{!placesEnd && <NoteEnd />}</div>
+      <div class="prose"><Content />{!placesEnd && <NoteEnd />}</div>
     </article>
   </main>
 </Layout>
