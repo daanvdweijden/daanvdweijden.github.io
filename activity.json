@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-03",
-  "mini_streak": 419,
+  "generated": "2026-12-04",
+  "mini_streak": 420,
   "game_meta": {
     "crux": {
       "label": "Crux",
@@ -60,6 +60,15 @@
     }
   },
   "days": [
+    {
+      "date": "2026-12-04",
+      "played": [
+        "mini",
+        "briljant",
+        "crux",
+        "io"
+      ]
+    },
     {
       "date": "2026-12-03",
       "played": [
@@ -600,7 +609,6 @@
         "mini",
         "midi",
         "minutecryptic",
-        "crux",
         "precies-vier",
         "vorto"
       ]
