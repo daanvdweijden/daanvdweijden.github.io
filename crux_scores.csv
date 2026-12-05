@@ -208,7 +208,7 @@ date,puzzle_id,puzzle_type,constructor,width,height,solved,seconds,time,global_a
 2026-10-13,nrc-gsEQF7O4H4nwP7QYHR2j-1bfa07559724-20261013,crux,steenhuis,5,5,False,,,,
 2026-10-14,nrc-gsEQF7O4H4nwP7QYHR2j-f0790be53b38-20261014,crux,steenhuis,5,5,True,,,,
 2026-10-15,nrc-gsEQF7O4H4nwP7QYHR2j-bbaa7e882bd7-20261015,crux,steenhuis,5,5,False,,,,
-2026-10-16,nrc-gsEQF7O4H4nwP7QYHR2j-5d49e7c5998a-20261016,crux,steenhuis,5,5,True,,,,
+2026-10-16,nrc-gsEQF7O4H4nwP7QYHR2j-5d49e7c5998a-20261016,crux,steenhuis,5,5,False,,,,
 2026-10-17,nrc-gsEQF7O4H4nwP7QYHR2j-4ff6313887f6-20261017,crux,steenhuis,5,6,True,,,,
 2026-10-18,nrc-gsEQF7O4H4nwP7QYHR2j-4519940f8dfd-20261018,crux,steenhuis,7,7,True,,,,
 2026-10-19,nrc-gsEQF7O4H4nwP7QYHR2j-edbf28e7a618-20261019,crux,steenhuis,4,7,True,,,,
@@ -258,3 +258,4 @@ date,puzzle_id,puzzle_type,constructor,width,height,solved,seconds,time,global_a
 2026-12-02,nrc-gsEQF7O4H4nwP7QYHR2j-6c1c9237a0e5-20261202,crux,steenhuis,5,5,True,,,,
 2026-12-03,nrc-gsEQF7O4H4nwP7QYHR2j-bde73dee9b76-20261203,crux,steenhuis,5,5,False,,,,
 2026-12-04,nrc-gsEQF7O4H4nwP7QYHR2j-30d4d477edf6-20261204,crux,steenhuis,5,5,True,,,,
+2026-12-05,nrc-gsEQF7O4H4nwP7QYHR2j-e96a6f9956f4-20261205,crux,steenhuis,7,6,False,,,,

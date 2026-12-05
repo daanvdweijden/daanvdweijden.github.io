@@ -1,9 +1,9 @@
 {
-  "snapshot_date": "2026-12-04",
-  "streak": 4,
+  "snapshot_date": "2026-12-05",
+  "streak": 0,
   "totalSolved": 239,
   "totalCommunitySolved": 153,
-  "crossWordBenchmarkStreakScore": -8,
+  "crossWordBenchmarkStreakScore": 0,
   "crossWordBenchmarkTotalScore": -280,
   "crossWordBenchmarkScoreDistribution": {
     "0": 10,
@@ -19,7 +19,7 @@
     "-1": 69,
     "-4": 4
   },
-  "communityStreakScore": -6,
+  "communityStreakScore": 0,
   "communityTotalScore": -170,
   "communityScoreDistribution": {
     "0": 15,
