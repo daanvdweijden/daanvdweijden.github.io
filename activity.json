@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06",
-  "mini_streak": 421,
+  "generated": "2026-12-07",
+  "mini_streak": 422,
   "game_meta": {
     "crux": {
       "label": "Crux",
@@ -63,9 +63,12 @@
     {
       "date": "2026-12-06",
       "played": [
+        "mini",
         "wordle",
         "briljant",
-        "io"
+        "crux",
+        "io",
+        "vorto"
       ]
     },
     {
@@ -600,7 +603,6 @@
         "mini",
         "connections",
         "minutecryptic",
-        "crux",
         "vorto"
       ]
     },
