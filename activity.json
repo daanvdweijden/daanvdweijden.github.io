@@ -64,7 +64,13 @@
       "date": "2026-12-07",
       "played": [
         "mini",
-        "wordle"
+        "wordle",
+        "connections",
+        "minutecryptic",
+        "briljant",
+        "crux",
+        "io",
+        "vorto"
       ]
     },
     {
@@ -86,7 +92,8 @@
         "minutecryptic",
         "briljant",
         "crux",
-        "io"
+        "io",
+        "vorto"
       ]
     },
     {
@@ -600,7 +607,6 @@
         "wordle",
         "connections",
         "minutecryptic",
-        "crux",
         "vorto"
       ]
     },
