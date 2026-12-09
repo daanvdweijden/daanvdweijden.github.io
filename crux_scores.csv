@@ -261,4 +261,5 @@ date,puzzle_id,puzzle_type,constructor,width,height,solved,seconds,time,global_a
 2026-12-05,nrc-gsEQF7O4H4nwP7QYHR2j-e96a6f9956f4-20261205,crux,steenhuis,7,6,True,,,,
 2026-12-06,nrc-gsEQF7O4H4nwP7QYHR2j-38af76697114-20261206,crux,steenhuis,7,7,True,,,,
 2026-12-07,nrc-gsEQF7O4H4nwP7QYHR2j-1add7b8e8f12-20261207,crux,steenhuis,6,5,True,,,,
-2026-12-08,nrc-gsEQF7O4H4nwP7QYHR2j-d25b31bf1128-20261208,crux,steenhuis,5,5,False,,,,
+2026-12-08,nrc-gsEQF7O4H4nwP7QYHR2j-d25b31bf1128-20261208,crux,steenhuis,5,5,True,,,,
+2026-12-09,nrc-gsEQF7O4H4nwP7QYHR2j-5f07535a9761-20261209,crux,steenhuis,6,4,False,,,,
