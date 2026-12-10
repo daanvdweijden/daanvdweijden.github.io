@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "mini_streak": 423,
   "game_meta": {
     "crux": {
@@ -60,6 +60,14 @@
     }
   },
   "days": [
+    {
+      "date": "2026-12-10",
+      "played": [
+        "minutecryptic",
+        "briljant",
+        "io"
+      ]
+    },
     {
       "date": "2026-12-09",
       "played": [
@@ -606,7 +614,6 @@
         "midi",
         "connections",
         "minutecryptic",
-        "crux",
         "precies-vier",
         "sudoku"
       ]
