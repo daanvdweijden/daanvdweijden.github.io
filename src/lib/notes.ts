@@ -35,6 +35,7 @@ export function noteExcerpt(n: Note, max = 340): string {
   body = body
     .replace(/^(import|export)\s.*$/gm, '')
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
+    .replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, '')
     .replace(/<(Aside|Figure|Scrolly|Chart)\b[\s\S]*?<\/\1>/g, '')
     .replace(/<[A-Za-z][^>]*\/>/g, '')
     .replace(/<\/?[A-Za-z][^>]*>/g, '')

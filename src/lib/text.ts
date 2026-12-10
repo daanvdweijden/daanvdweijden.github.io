@@ -21,7 +21,7 @@ export const clip = (t: string, n = 160) =>
  */
 export const readMinutes = (mdx: string) => {
   const props = [...mdx.matchAll(/\b(?:title|subtitle|caption)="([^"]*)"/g)].map((m) => m[1]).join(' ');
-  const prose = plainText(mdx.replace(/^import .*$/gm, '').replace(/<[^>]+>/g, ' '));
+  const prose = plainText(mdx.replace(/^import .*$/gm, '').replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' '));
   const words = `${prose} ${props}`.split(/\s+/).filter((w) => /\w/.test(w)).length;
   return Math.max(1, Math.round(words / 220));
 };
