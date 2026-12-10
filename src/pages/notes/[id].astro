@@ -2,7 +2,8 @@
 // A single note. Same two-column grid as the rest of the site: meta and
 // margin notes (<Aside>) in the narrow left column, text in the right one,
 // and <Figure>s free to span both.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
@@ -41,10 +42,14 @@ const description = note.data.dek ?? clip(opening || note.data.title);
 // Wide link-preview card (title + dek, 1200×630), made by scripts/build_note_cards.py;
 // the site-wide image until it has been generated.
 const card = `notes/og/${note.id}.png`;
-const hasCard = existsSync(join(process.cwd(), 'public', card));
+const cardPath = join(process.cwd(), 'public', card);
+const hasCard = existsSync(cardPath);
+// Version tag from the card's contents: LinkedIn & co. cache images by URL,
+// so a changed card needs a new URL to be fetched again.
+const cardUrl = hasCard ? `${card}?v=${createHash('sha1').update(readFileSync(cardPath)).digest('hex').slice(0, 8)}` : undefined;
 ---
 
-<Layout title={note.data.title} description={description} active="notes" ogType="article" noindex={note.data.unlisted} image={hasCard ? card : undefined} imageWide={hasCard || undefined}>
+<Layout title={note.data.title} description={description} active="notes" ogType="article" noindex={note.data.unlisted} image={cardUrl} imageWide={hasCard || undefined}>
   <main class="wrap">
     <article class="note">
       <aside class="note-meta" data-reveal>
