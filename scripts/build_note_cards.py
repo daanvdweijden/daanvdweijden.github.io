@@ -2,10 +2,11 @@
 """
 Link-preview cards for notes.
 -----------------------------
-One square tile per note, like a book cover: the title and, a bit smaller,
+One wide card per note (the 1.91:1 that LinkedIn and others show uncropped;
+a square one was cut to its middle strip): the title and, a bit smaller,
 the dek, in the two colours of the personal pages (sky-blue title,
 peach dek, on burnt-orange paper), set top-left in Archivo. Written to
-public/notes/og/<id>.png at 1200×1200. Note pages pick the tile up
+public/notes/og/<id>.png at 1200×630. Note pages pick the tile up
 automatically as their og:image (src/pages/notes/[id].astro).
 
     python3 -I scripts/build_note_cards.py            # every note
@@ -73,7 +74,7 @@ def wrap(text: str, f, max_w: float, track: float) -> list[str]:
     return lines
 
 
-def render_card(title: str, dek: str | None, w: int = 1200, h: int = 1200) -> Image.Image:
+def render_card(title: str, dek: str | None, w: int = 1200, h: int = 630) -> Image.Image:
     """Title then a smaller dek (DEK_SCALE), two colours, top-left.
 
     Not a slide: no big gap, the dek follows right under the title in the
