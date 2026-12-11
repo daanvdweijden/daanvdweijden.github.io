@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import { site } from '../../site.config';
 import { getNotes, type Note } from '../../lib/notes';
 import { plainText, clip, readMinutes } from '../../lib/text';
 import DraftDiff from '../../components/notes/DraftDiff.astro';
@@ -47,9 +48,30 @@ const hasCard = existsSync(cardPath);
 // Version tag from the card's contents: LinkedIn & co. cache images by URL,
 // so a changed card needs a new URL to be fetched again.
 const cardUrl = hasCard ? `${card}?v=${createHash('sha1').update(readFileSync(cardPath)).digest('hex').slice(0, 8)}` : undefined;
+// Author and dates for link previews and search (LinkedIn's Post Inspector
+// asks for them): Open Graph article tags plus a schema.org BlogPosting.
+const published = note.data.date.toISOString();
+const modified = (note.data.updated ?? note.data.date).toISOString();
+const postJson = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: note.data.title,
+  description,
+  datePublished: published,
+  dateModified: modified,
+  author: { '@type': 'Person', name: site.name, url: Astro.site?.href },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+}).replace(/</g, '\\u003c');
 ---
 
 <Layout title={note.data.title} description={description} active="notes" ogType="article" noindex={note.data.unlisted} image={cardUrl} imageWide={hasCard || undefined}>
+  <Fragment slot="head">
+    <meta name="author" content={site.name} />
+    <meta property="article:author" content={site.name} />
+    <meta property="article:published_time" content={published} />
+    <meta property="article:modified_time" content={modified} />
+    <script type="application/ld+json" set:html={postJson} />
+  </Fragment>
   <main class="wrap">
     <article class="note">
       <aside class="note-meta" data-reveal>
