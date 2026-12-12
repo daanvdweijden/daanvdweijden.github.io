@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "mini_streak": 423,
   "game_meta": {
     "crux": {
@@ -602,7 +602,6 @@
         "connections",
         "minutecryptic",
         "briljant",
-        "crux",
         "precies-vier"
       ]
     },
@@ -633,8 +632,7 @@
         "mini",
         "midi",
         "wordle",
-        "minutecryptic",
-        "crux"
+        "minutecryptic"
       ]
     },
     {
@@ -662,8 +660,7 @@
       "played": [
         "mini",
         "connections",
-        "minutecryptic",
-        "crux"
+        "minutecryptic"
       ]
     },
     {
@@ -692,7 +689,6 @@
         "mini",
         "midi",
         "minutecryptic",
-        "crux",
         "vorto"
       ]
     },
@@ -732,8 +728,7 @@
       "date": "2026-10-10",
       "played": [
         "mini",
-        "minutecryptic",
-        "crux"
+        "minutecryptic"
       ]
     },
     {
@@ -779,8 +774,7 @@
       "date": "2026-10-04",
       "played": [
         "mini",
-        "minutecryptic",
-        "crux"
+        "minutecryptic"
       ]
     },
     {
