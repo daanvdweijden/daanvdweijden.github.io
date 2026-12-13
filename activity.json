@@ -61,6 +61,18 @@
   },
   "days": [
     {
+      "date": "2026-12-13",
+      "played": [
+        "midi",
+        "wordle",
+        "connections",
+        "minutecryptic",
+        "briljant",
+        "crux",
+        "io"
+      ]
+    },
+    {
       "date": "2026-12-12",
       "played": [
         "wordle",
