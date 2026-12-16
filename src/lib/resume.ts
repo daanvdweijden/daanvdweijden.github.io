@@ -123,14 +123,15 @@ export const volunteerSorted = () => [...resume.volunteer].sort(byDateDesc);
 export const supervisionSorted = () =>
   [...resume.supervision].sort((a, b) => b.endDate.localeCompare(a.endDate));
 
-/** "2023-09" → "2023.09"; blank/missing end date reads as "Present". */
-const fmt = (isoMonth: string) => isoMonth.replace('-', '.');
+/** "2023-09" → "2023". The JSON keeps months for sorting; only years show. */
+export const formatDate = (isoMonth: string) => isoMonth.slice(0, 4);
 
+/** "2023 – 2024"; one year if both ends share it, "Present" if no end date. */
 export function dateRange(startDate: string, endDate?: string): string {
-  return `${fmt(startDate)} – ${endDate ? fmt(endDate) : 'Present'}`;
+  const start = formatDate(startDate);
+  const end = endDate ? formatDate(endDate) : 'Present';
+  return start === end ? start : `${start} – ${end}`;
 }
-
-export const formatDate = (isoMonth: string) => fmt(isoMonth);
 
 /** ISO 3166 country code → display name, e.g. "CH" → "Switzerland". */
 export function countryName(code?: string): string {

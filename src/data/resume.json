@@ -33,7 +33,7 @@
       "score": "GPA 3.7/4.0",
       "summary": "Graduate Honours of Interdisciplinary Seminars.",
       "thesis": "Dutch Data Augmentation for Low-Resource Tasks",
-      "thesisNote": "Carried out at TNO, The Hague."
+      "thesisNote": "Carried out at TNO, The Hague. Supervisors: Prof. Dong Nguyen (Utrecht University) and Dr. Saskia Lensink (TNO)."
     },
     {
       "institution": "Utrecht University",
@@ -41,7 +41,9 @@
       "studyType": "Bachelor of Science",
       "startDate": "2019-09",
       "endDate": "2021-08",
-      "score": "GPA 4.0/4.0, Cum Laude"
+      "score": "GPA 4.0/4.0, Cum Laude",
+      "thesis": "Transitiviteit van Inferentie in Nederlandse Machine Learning NLI modellen",
+      "thesisNote": "Supervisor: Dr. Gijs Wijnholds."
     },
     {
       "institution": "Utrecht University",
@@ -49,7 +51,9 @@
       "studyType": "Bachelor of Arts",
       "startDate": "2017-09",
       "endDate": "2021-08",
-      "score": "GPA 3.8/4.0"
+      "score": "GPA 3.8/4.0",
+      "thesis": "Finding the Best Approach for Reasoning about Monotonicity",
+      "thesisNote": "Supervisor: Dr. Gijs Wijnholds."
     }
   ],
   "work": [
@@ -255,7 +259,7 @@
       "position": "Member of the Faculty Assembly",
       "organization": "Faculty of Business, Economics and Informatics (OEC), University of Zurich",
       "endDate": "2026-08",
-      "term": "Until 2026.08",
+      "term": "Until 2026",
       "date": "2026-08"
     },
     {
