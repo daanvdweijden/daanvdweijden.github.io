@@ -7,8 +7,8 @@
 // rest.
 // Content comes from src/data/resume.json (JSON Resume schema, plus custom
 // sections it has no slot for). The JSON deliberately holds more than is shown
-// — presentations, supervision, visits and languages are kept in sync with the
-// PDF, so restoring a section here is a matter of adding it to `sections`.
+// — presentations, supervision and languages are kept in sync with the PDF,
+// so restoring a section here is a matter of adding it to `sections`.
 import Layout from '../../layouts/Layout.astro';
 import {
   resume, educationSorted, workSorted, awardsSorted, presentationsSorted,
@@ -50,12 +50,21 @@ const sections = [
   {
     key: 'work',
     label: 'Research and work',
-    items: workSorted().map((w) => ({
-      when: dateRange(w.startDate, w.endDate),
-      title: w.position,
-      org: [w.name, w.location].filter(Boolean).join(', '),
-      detail: w.summary,
-    })),
+    // Research visits lead: they are more recent than any of the jobs.
+    items: [
+      ...visitsSorted().map((v) => ({
+        when: v.term,
+        title: v.position,
+        org: [v.institution, v.location].filter(Boolean).join(', '),
+        detail: v.summary,
+      })),
+      ...workSorted().map((w) => ({
+        when: dateRange(w.startDate, w.endDate),
+        title: w.position,
+        org: [w.name, w.location].filter(Boolean).join(', '),
+        detail: w.summary,
+      })),
+    ],
   },
   {
     key: 'service',
