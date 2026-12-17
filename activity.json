@@ -63,7 +63,9 @@
     {
       "date": "2026-12-17",
       "played": [
+        "midi",
         "wordle",
+        "connections",
         "minutecryptic",
         "briljant",
         "crux",
@@ -73,6 +75,7 @@
     {
       "date": "2026-12-16",
       "played": [
+        "midi",
         "wordle",
         "connections",
         "minutecryptic",
