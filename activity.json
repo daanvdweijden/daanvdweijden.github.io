@@ -61,6 +61,15 @@
   },
   "days": [
     {
+      "date": "2026-12-18",
+      "played": [
+        "wordle",
+        "briljant",
+        "crux",
+        "io"
+      ]
+    },
+    {
       "date": "2026-12-17",
       "played": [
         "midi",
