@@ -63,7 +63,9 @@
     {
       "date": "2026-12-21",
       "played": [
+        "midi",
         "wordle",
+        "minutecryptic",
         "briljant",
         "crux"
       ]

@@ -237,3 +237,4 @@ date,puzzle_id,puzzle_type,constructor,title,seconds,time,percent_filled,solved,
 2026-12-14,24623,midi,Jeffrey Martinovic,A-head of the Game,431,7:11,85,False,,,,True,True,0,0,0,autocheck
 2026-12-16,24433,midi,John Kugelman,Booty Call,407,6:47,69,False,,,,False,True,0,1,0,checked
 2026-12-17,24592,midi,Paolo Pasco,Eat Your Words,415,6:55,100,True,1797528573,,,False,True,0,5,0,checked
+2026-12-21,24741,midi,Ian Livengood,View Points,408,6:48,96,False,,,,False,False,0,0,0,clean
