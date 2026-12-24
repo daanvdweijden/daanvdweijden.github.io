@@ -4,9 +4,34 @@ date: 2026-12-13
 draft: true
 ---
 
+import { Image } from 'astro:assets';
+import Aside from '../../../components/notes/Aside.astro';
+import Figure from '../../../components/notes/Figure.astro';
 import Ranked from '../../../components/notes/Ranked.astro';
+import Ref from '../../../components/notes/Ref.astro';
+import SubscribeLine from '../../../components/notes/SubscribeLine.astro';
+import recaps from './img/recaps.jpg';
+import measureAYear from './img/measure-a-year.jpg';
 
 {/* Covers: img/<id>.jpg. Items without one show a dashed box (dev only). */}
+
+<Figure width="text">
+  <Image src={recaps} loading="eager" alt="A pile of torn-out 2026 year recaps on top of each other: YouTube, Spotify, Goodreads, NYT Games, Hevy and Raycast." />
+</Figure>
+
+{/* INTRO: tidied from notes.md, waiting for Daan's final text. Keep a <Ref n={1} /> in the paragraph after the Aside. */}
+
+I love data, but I'm essentially so obsessed with it that Wrapped always feels a bit underwhelming. I already know what it's showing. Here is a more quantitative list of things I discovered this year.
+
+<Aside n={1}>
+<a href="https://www.youtube.com/watch?v=Q0CRBaiWN1U&t=460s"><Image src={measureAYear} alt="Thumbnail of Sonam Pelden's video, with the text 'How Do You Measure A Year?'" /></a>
+
+Great video on the hidden cost of tracking your life: [What Gets Measured Gets Managed](https://www.youtube.com/watch?v=Q0CRBaiWN1U&t=460s) by Sonam Pelden (especially from 7:40).
+</Aside>
+
+Why are things shown to you in a specific way, even when my feeling towards the albums/artists is not distributed the way my data would show me?<Ref n={1} /> Data is great, and I love tracking it, but even the data I show here is biased towards what I want to show you. I do not show my sports activity, my chess rating, or my [third thing]. And those are even the trackable ones. Whether I did the dishes all year, or left them to rot in the sink, is (luckily) not tracked.
+
+Anyhow, here is my biased list of things I liked this year. Hope you enjoy.
 
 ## Albums
 
@@ -31,6 +56,8 @@ Text goes here.
 <Ranked n={5} id="qwerty-ii" title="QWERTY II" by="Saya Gray" />
 
 Text goes here.
+
+<SubscribeLine />
 
 ## Favourites
 
