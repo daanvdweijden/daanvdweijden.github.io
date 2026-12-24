@@ -1,0 +1,217 @@
+---
+// <Ranked n={1} id="halo" title="HALO" by="Tiffany Day" />: one item of a
+// top-5 list. <Ranked kind="film" id=… /> (no n): a single favourite, with
+// the category word where the number would be. The cover (img/<id>.jpg/.png/.webp in this note) with a torn
+// edge on the accent square (the Feature move from the Notes/News pages), a
+// dithered echo of it peeking out behind, a big rank number, and the title
+// and artist. Every part moves at its own depth (parallax) with scroll and
+// mouse. Even numbers are mirrored, so a list zigzags down the page.
+//
+// No build step: the torn edge comes from the id (same id, same tear) and the
+// echo is dithered in the browser, in the accent colour, so it follows the
+// light/dark switch.
+//
+// Optional img/<id>-subject.png: the subject cut out of the cover (same size,
+// transparent; 2026_year_recap/lift.swift in the blog). It sits exactly on the
+// cover but at a nearer depth, so it lifts off the picture as you move, and is
+// cut out of the cover itself (CSS mask), leaving a hole.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  /** Rank, shown as 01, 02, … Leave out for a single favourite (use kind). */
+  n?: number;
+  /** Category word shown instead of the rank ("film", "book"…). */
+  kind?: string;
+  /** File name (without extension) in this note's img/ folder. */
+  id: string;
+  title: string;
+  /** Artist, director, author… (the small line under the title). */
+  by?: string;
+  /** Alt text for the cover; defaults to "<title> cover". */
+  alt?: string;
+  /** Force a side; by default odd = cover right of the number, even = mirrored. */
+  flip?: boolean;
+}
+const { n, kind, id, title, by, alt = `${title} cover`, flip = n !== undefined && n % 2 === 0 } = Astro.props;
+
+const all = import.meta.glob<{ default: ImageMetadata }>('../../content/notes/*/img/*.{jpg,jpeg,png,webp}', { eager: true });
+const key = Object.keys(all).find((k) => k.includes(`/notes/${Astro.params.id}/img/${id}.`));
+const src = key ? all[key].default : undefined;
+if (!src) console.warn(`[Ranked] no image "${id}" for note "${Astro.params.id}"`);
+const img = src && (await getImage({ src, width: 900, format: 'webp', quality: 82 }));
+const skey = Object.keys(all).find((k) => k.includes(`/notes/${Astro.params.id}/img/${id}-subject.`));
+const subj = skey && (await getImage({ src: all[skey].default, width: 900, format: 'webp', quality: 85 }));
+
+// Torn edge: a polygon that wanders inward from each side. Seeded by the id,
+// so it is the same on every build. The pale rim tears a little less deep,
+// so a sliver of "paper fibre" shows along the edge.
+function rng(str: string) {
+  let h = 2166136261;
+  for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function torn(seed: string, amp: number): [number, number][] {
+  const r = rng(seed), pts: [number, number][] = [], step = 0.8;
+  const side = (fn: (t: number, j: number) => [number, number]) => {
+    let wob = 0.5;
+    for (let t = 0; t < 100; t += step) {
+      wob = Math.min(1, Math.max(0, wob * 0.9 + 0.05 + (r() - 0.5) * 0.3));
+      pts.push(fn(t, (wob * 0.8 + r() * 0.2) * amp));
+    }
+  };
+  side((t, j) => [t, j]);
+  side((t, j) => [100 - j, t]);
+  side((t, j) => [100 - t, 100 - j]);
+  side((t, j) => [j, 100 - t]);
+  return pts;
+}
+const poly = (p: [number, number][]) => `polygon(${p.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(',')})`;
+const face = torn(id, 1.6);
+const rim = torn(id + '-rim', 0.7);
+const rank = n !== undefined ? String(n).padStart(2, '0') : (kind ?? '');
+const sr = n !== undefined ? `Number ${n}: ` : kind ? `${kind}: ` : '';
+---
+
+<div class:list={['ranked', { flip }]} data-ranked>
+  {img && (
+    <canvas class="echo" data-depth="0.4" data-src={img.src} data-poly={JSON.stringify(face.map(([x, y]) => [+x.toFixed(2), +y.toFixed(2)]))} aria-hidden="true"></canvas>
+  )}
+  <span class="square" data-depth="0.25" aria-hidden="true"></span>
+  {!img && import.meta.env.DEV && <p class="cover missing" data-depth="0.7">add img/{id}.jpg</p>}
+  {img && (
+    <div class:list={['cover', { holed: subj }]} data-depth="0.7" style={subj ? `--hole:url(${subj.src})` : undefined}>
+      <span class="rim" style={`clip-path:${poly(rim)}`}></span>
+      <img src={img.src} alt={alt} width={img.attributes.width} height={img.attributes.height} loading="lazy" decoding="async" style={`clip-path:${poly(face)}`} />
+    </div>
+  )}
+  {img && subj && (
+    <div class="cover subject" data-depth="1" aria-hidden="true">
+      <img src={subj.src} alt="" width={subj.attributes.width} height={subj.attributes.height} loading="lazy" decoding="async" />
+    </div>
+  )}
+  <p class:list={['rank', { word: n === undefined }]} data-depth="1.25" aria-hidden="true">{rank}</p>
+  <p class="label" data-depth="1">{sr && <span class="sr">{sr}</span>}<b>{title}</b>{by && <span class="by">{by}</span>}</p>
+</div>
+
+<style>
+  .ranked {
+    position: relative; width: 100%; max-width: 38em; aspect-ratio: 1 / .98;
+    margin: 2.5rem 0 3rem; container-type: inline-size;
+  }
+  .ranked > * { position: absolute; margin: 0; will-change: translate; }
+
+  /* Placement in % of the item's width (the picture box: cover 62% wide at
+     20%/6%; the square is 58% of that box plus its 11% padding, as in
+     Feature.astro). .flip mirrors it left to right. */
+  .cover { left: 20%; top: 6%; width: 62%; aspect-ratio: 1; rotate: -1.5deg; filter: drop-shadow(3px 7px 10px rgb(30 12 4 / .3)); }
+  .cover img, .cover .rim { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; display: block; }
+  .subject { filter: drop-shadow(2px 5px 6px rgb(30 12 4 / .35)); z-index: 2; }
+  /* With a cut-out, the subject is cut out of the cover too: a real hole
+     (the cut-out's shape, sized like object-fit: cover), so the page shows
+     through once the subject drifts off it. */
+  .holed img, .holed .rim {
+    -webkit-mask: var(--hole) center / cover no-repeat, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: var(--hole) center / cover no-repeat exclude, linear-gradient(#000 0 0);
+  }
+  .rim { background: color-mix(in srgb, var(--bg) 25%, #fff); }
+  .square { left: 49.7%; top: 36.5%; width: 40%; aspect-ratio: 1; background: var(--accent); }
+  .echo { left: 29%; top: -1%; width: 62%; aspect-ratio: 1; rotate: 3deg; opacity: .7; }
+  .rank { left: 3%; top: -2%; font-size: 26cqw; line-height: 1; font-weight: var(--w-display); letter-spacing: -.04em; color: var(--accent); z-index: 3; }
+  .rank.word { font-size: 15cqw; top: 2%; letter-spacing: -.02em; }
+  .missing { display: grid; place-items: center; border: 2px dashed var(--muted); color: var(--muted); font-size: .9rem; filter: none; }
+  .label { left: 5%; top: 76%; z-index: 3; padding: .5em 1em .6em 0; line-height: 1.15; color: var(--ink); }
+  .label b { display: block; font-size: max(1.4rem, 7.5cqw); font-weight: var(--w-head); letter-spacing: -.01em; }
+  .label .by { display: block; margin-top: .3em; font-size: max(.95rem, 3.4cqw); color: var(--muted); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .flip .cover { left: 18%; rotate: 1.5deg; }
+  .flip .square { left: 10.3%; }
+  .flip .echo { left: 9%; rotate: -3deg; }
+  .flip .rank { left: auto; right: 3%; }
+  .flip .label { left: auto; right: 5%; text-align: right; padding: .5em 0 .6em 1em; }
+
+  /* Dark theme (the personal pages): the square is an outline over the
+     picture, as on the Notes/News pages. */
+  :global(html[data-theme='dark']) .square { background: transparent; box-shadow: inset 0 0 0 2px var(--accent); z-index: 2; }
+
+  @media (prefers-reduced-motion: reduce) { .ranked > * { translate: none !important; } }
+</style>
+
+<script>
+  // Dithered echo + parallax for every <Ranked> on the page.
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const items = [...document.querySelectorAll<HTMLElement>('[data-ranked]')];
+  const loaded = new Map<string, Promise<HTMLImageElement>>();
+  const load = (src: string) => {
+    if (!loaded.has(src)) loaded.set(src, new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; }));
+    return loaded.get(src)!;
+  };
+
+  async function drawEcho(c: HTMLCanvasElement) {
+    const im = await load(c.dataset.src!);
+    const css = c.clientWidth; if (!css) return;
+    const dpr = Math.min(2, devicePixelRatio || 1), cell = Math.max(1.5, css / 150); // ~150 dots across, never under 1.5 css px
+    const n = Math.round(css / cell), px = Math.max(1, Math.round(cell * dpr));
+    c.width = c.height = n * px;
+    const s = document.createElement('canvas'); s.width = s.height = n;
+    const sx = s.getContext('2d', { willReadFrequently: true })!;
+    const side = Math.min(im.naturalWidth, im.naturalHeight);
+    sx.drawImage(im, (im.naturalWidth - side) / 2, (im.naturalHeight - side) / 2, side, side, 0, 0, n, n);
+    const d = sx.getImageData(0, 0, n, n).data;
+    const root = getComputedStyle(document.documentElement);
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const x = c.getContext('2d')!;
+    x.clearRect(0, 0, c.width, c.height);
+    x.save();
+    const pts: [number, number][] = JSON.parse(c.dataset.poly!);
+    x.beginPath(); pts.forEach(([a, b], i) => (i ? x.lineTo : x.moveTo).call(x, a / 100 * c.width, b / 100 * c.height)); x.clip();
+    x.fillStyle = root.getPropertyValue('--accent').trim();
+    for (let y = 0; y < n; y++) for (let i = 0; i < n; i++) {
+      const k = (y * n + i) * 4, lum = (0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2]) / 255;
+      // Ink where the photo is dark; on dark paper (light ink) where it is light.
+      let v = dark ? lum : 1 - lum;
+      v = Math.min(1, Math.max(0, (v - .5) * 1.25 + .5));
+      if (v > (BAYER[(y % 4) * 4 + (i % 4)] + .5) / 16) x.fillRect(i * px, y * px, px, px);
+    }
+    x.restore();
+  }
+  const echoes = () => items.forEach((it) => { const c = it.querySelector<HTMLCanvasElement>('canvas.echo'); if (c) drawEcho(c); });
+  echoes();
+  new MutationObserver(echoes).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(echoes, 200); });
+
+  // Parallax: depth 1 travels MOUSE px with the pointer and SCROLL px over a
+  // screen of scrolling. Runs only while an item is on screen. Smoothing
+  // (ScrollSmoother) is fine: positions are read from the screen each frame.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const MOUSE = 14, SCROLL = 70;
+    let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+    const visible = new Set<HTMLElement>();
+    const parts = new Map(items.map((it) => [it, [...it.querySelectorAll<HTMLElement>('[data-depth]')]]));
+    const frame = () => {
+      tx += (mx - tx) * .08; ty += (my - ty) * .08;
+      visible.forEach((it) => {
+        const r = it.getBoundingClientRect();
+        const s = (innerHeight / 2 - (r.top + r.height / 2)) / (innerHeight / 2);
+        parts.get(it)!.forEach((p) => {
+          const d = +p.dataset.depth!;
+          p.style.translate = `${(-tx * MOUSE * d).toFixed(1)}px ${(-ty * MOUSE * d - s * SCROLL * (d - .6)).toFixed(1)}px`;
+        });
+      });
+      raf = visible.size ? requestAnimationFrame(frame) : 0;
+    };
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? visible.add(e.target as HTMLElement) : visible.delete(e.target as HTMLElement)));
+      if (visible.size && !raf) raf = requestAnimationFrame(frame);
+    }, { rootMargin: '20% 0px' });
+    items.forEach((it) => io.observe(it));
+    addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  }
+</script>
