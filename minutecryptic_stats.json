@@ -1,10 +1,10 @@
 {
-  "snapshot_date": "2026-12-25",
-  "streak": 4,
-  "totalSolved": 254,
-  "totalCommunitySolved": 168,
-  "crossWordBenchmarkStreakScore": -8,
-  "crossWordBenchmarkTotalScore": -307,
+  "snapshot_date": "2026-12-26",
+  "streak": 5,
+  "totalSolved": 255,
+  "totalCommunitySolved": 169,
+  "crossWordBenchmarkStreakScore": -10,
+  "crossWordBenchmarkTotalScore": -309,
   "crossWordBenchmarkScoreDistribution": {
     "0": 10,
     "1": 9,
@@ -14,13 +14,13 @@
     "5": 3,
     "6": 1,
     "7": 1,
+    "-2": 97,
     "-3": 38,
     "-1": 74,
-    "-2": 96,
     "-4": 4
   },
-  "communityStreakScore": -7,
-  "communityTotalScore": -191,
+  "communityStreakScore": -8,
+  "communityTotalScore": -192,
   "communityScoreDistribution": {
     "0": 16,
     "1": 4,
@@ -28,8 +28,8 @@
     "3": 3,
     "4": 2,
     "5": 1,
+    "-1": 76,
     "-2": 51,
-    "-1": 75,
     "-3": 12,
     "-4": 2
   }
