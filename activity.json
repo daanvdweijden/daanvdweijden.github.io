@@ -63,6 +63,7 @@
     {
       "date": "2026-12-26",
       "played": [
+        "midi",
         "wordle",
         "connections",
         "minutecryptic",
