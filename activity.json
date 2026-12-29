@@ -63,6 +63,7 @@
     {
       "date": "2026-12-29",
       "played": [
+        "minutecryptic",
         "briljant",
         "crux",
         "io"
@@ -71,7 +72,16 @@
     {
       "date": "2026-12-28",
       "played": [
+        "briljant",
+        "io",
         "vorto"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "played": [
+        "briljant",
+        "io"
       ]
     },
     {
