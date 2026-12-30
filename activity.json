@@ -61,6 +61,12 @@
   },
   "days": [
     {
+      "date": "2026-12-30",
+      "played": [
+        "minutecryptic"
+      ]
+    },
+    {
       "date": "2026-12-29",
       "played": [
         "minutecryptic",
