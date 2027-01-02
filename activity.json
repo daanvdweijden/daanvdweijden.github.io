@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "mini_streak": 423,
   "game_meta": {
     "crux": {
@@ -60,6 +60,12 @@
     }
   },
   "days": [
+    {
+      "date": "2027-01-01",
+      "played": [
+        "vorto"
+      ]
+    },
     {
       "date": "2026-12-31",
       "played": [
